@@ -1,0 +1,4 @@
+-r requirements.txt
+faiss-cpu>=1.9,<2
+sentence-transformers>=3,<6
+google-genai>=1,<3
