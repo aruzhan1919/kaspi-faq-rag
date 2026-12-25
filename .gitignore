@@ -1,0 +1,6 @@
+.env*
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+kaspi_faq.json
