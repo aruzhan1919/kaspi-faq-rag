@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaspi FAQ Assistant · Поиск по справке</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#17233f;font:16px/1.5 system-ui,sans-serif}
+main{max-width:832px;margin:auto;padding:0 24px 32px}
+header,footer,.row,form,nav{display:flex;align-items:center;gap:10px}
+header,footer,.row{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid #dce0eb}
+.brand{font-weight:740;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
+svg{width:34px;height:34px;flex-shrink:0}
+a{color:#3f48bc;text-decoration:none;font-size:14px;font-weight:600}
+a:hover{text-decoration:underline}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.045em;margin:36px 0 12px}
+p{margin:0 0 20px}small,footer,.sub{color:#55627a}
+form{background:white;border-radius:16px;border:1px solid #c8cddd;padding:7px;box-shadow:0 5px 12px #26345608}
+form:focus-within{outline:2px solid #5d61d3}
+input,button{font:inherit;color:inherit;border:0}
+input{min-width:0;flex:1;outline:none;padding:10px;background:transparent}
+button{cursor:pointer;padding:12px 20px;border-radius:10px;font-weight:600;background:#494cc5;color:white}
+button:hover{filter:brightness(.93)}
+nav{flex-wrap:wrap;margin:14px 0 28px;gap:7px}
+nav button{background:#e6e8f4;color:#354077;padding:7px 12px;font-size:13px;font-weight:550;border-radius:32px}
+article{border:1px solid #dee2ee;background:white;border-radius:20px;padding:24px;box-shadow:0 8px 25px #29345905}
+.tag{font-size:12px;color:#146454;background:#e0f5ee;border-radius:7px;padding:5px 9px;font-weight:650}
+.miss{background:#fff2cc;color:#7c4a0a}
+h2{font-size:21px;line-height:1.3;letter-spacing:-.5px;margin:18px 0 10px}
+#answer{font-size:17px;line-height:1.65;margin-bottom:12px}
+details{border-top:1px solid #e5e7f0;margin-top:20px;padding-top:16px}
+summary{cursor:pointer;font-weight:620;font-size:15px}
+details p{font-size:14px;color:#55627a;margin:12px 0}
+.rank{font-size:14px;display:grid;gap:12px;grid-template-columns:1fr 18% 45px;align-items:center;margin:12px 0}
+meter{width:100%;height:15px}footer{margin-top:18px;font-size:13px;flex-wrap:wrap}
+@media(max-width:560px){main{padding:0 14px 24px}header{font-size:14px}article{padding:17px}button{padding:12px}h1{margin-top:24px}small{font-size:12px}.rank{gap:6px}nav{margin-bottom:18px}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect fill="#494cc5" width="36" height="36" rx="11"/><path d="M9 10H27V23H18L12 28V23H9Z" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/><path stroke="white" stroke-width="2" d="M13 15h10m-10 4h6"/></svg>Kaspi FAQ Assistant</div>
+<a href="https://github.com/aruzhan1919/kaspi-faq-rag" target="_blank" rel="noopener">GitHub ↗</a></header>
+<h1>Вопрос о заказе?</h1>
+<p class="sub">Попробуйте поиск по справке о доставке, постоматах и возвратах.</p>
+<form><input aria-label="Вопрос о заказе" required maxlength="400" value="Как вернуть товар?" placeholder="Задайте вопрос"><button>Найти</button></form>
+<nav aria-label="Примеры"></nav>
+<article aria-live="polite">
+<div class="row"><span class="tag" id="status"></span><small>TF-IDF · <span id="size"></span> статей</small></div>
+<h2></h2><p id="answer"></p><a id="source" target="_blank" rel="noopener">Открыть статью в Kaspi Гид ↗</a>
+<details><summary>Как найден ответ</summary>
+<p>Сравниваем фрагменты слов длиной от 3 до 5 символов. Балл показывает косинусное сходство с текстом статьи. При результате ниже 0,30 поиск просит уточнить вопрос.</p>
+<div id="results"></div></details>
+</article>
+<footer><span>Демо-проект · Неофициальная справка</span><span>Поиск работает в браузере</span></footer>
+</main>
+<script type="application/json" id="data">[
+  {
+    "id": "return",
+    "question": "Как вернуть товар и подать заявку на возврат покупки?",
+    "answer": "В приложении откройте «Магазин» → «Мои заказы», выберите товар и нажмите «Оформить возврат». Заполните заявку по подсказкам. Условия и исключения проверьте в статье.",
+    "url": "https://guide.kaspi.kz/client/ru/shop/returns/general/q1367"
+  },
+  {
+    "id": "address",
+    "question": "Можно ли поменять или изменить адрес доставки заказа?",
+    "answer": "Исправить адрес в оформленном заказе нельзя. В справке предлагают отменить заказ и оформить его заново с нужным адресом.",
+    "url": "https://guide.kaspi.kz/client/ru/shop/delivery/general/q16289"
+  },
+  {
+    "id": "cancel",
+    "question": "Как отменить заказ в магазине, в том числе Express?",
+    "answer": "В «Моих заказах» выберите покупку и нажмите «Отменить заказ». Если курьер уже забрал Express-заказ, сообщите ему об отмене при получении.",
+    "url": "https://guide.kaspi.kz/client/ru/shop/receive/general/q1075"
+  },
+  {
+    "id": "track",
+    "question": "Как отследить заказ и проверить статус доставки?",
+    "answer": "Откройте «Магазин» → «Мои заказы» в приложении. Статус доставки указан в деталях нужного заказа.",
+    "url": "https://guide.kaspi.kz/client/ru/shop/receive/general/q1093"
+  },
+  {
+    "id": "storage",
+    "question": "Сколько дней хранится заказ в постомате Kaspi Postomat?",
+    "answer": "Срок хранения в ячейке составляет три дня. Для нескольких заказов в одной ячейке отсчёт идёт от последнего. Крайняя дата указана в «Моих заказах».",
+    "url": "https://guide.kaspi.kz/client/ru/shop/postomat/q15371"
+  },
+  {
+    "id": "pickup",
+    "question": "Как выбрать постомат на карте и заказать доставку в Kaspi Postomat?",
+    "answer": "При оформлении покупки выберите способ доставки Kaspi Postomat, отметьте подходящую точку на карте и завершите заказ.",
+    "url": "https://guide.kaspi.kz/client/ru/shop/postomat/q15360"
+  }
+]</script>
+<script>
+const $ = selector => document.querySelector(selector);
+const docs = JSON.parse($('#data').textContent);
+const idf = new Map();
+function counts(text) {
+  const result = new Map();
+  for (const word of text.toLowerCase().trim().split(/\s+/)) {
+    const padded = ' ' + word + ' ';
+    for (let n=3; n<=5; n++) {
+      for (let i=0; i+n<=padded.length; i++) {
+        const part = padded.slice(i,i+n);
+        result.set(part,(result.get(part)||0)+1);
+      }
+      if (n>=padded.length) break;
+    }
+  }
+  return result;
+}
+const corpus = docs.map(d=>counts(d.question+' '+d.answer));
+for (const terms of corpus) {
+  for (const t of terms.keys()) idf.set(t,(idf.get(t)||0)+1);
+}
+function vector(terms) {
+  const v = new Map();
+  let sum = 0;
+  for (const [t,count] of terms) {
+    if (!idf.has(t)) continue;
+    const w = count*(1+Math.log((1+docs.length)/(1+idf.get(t))));
+    v.set(t,w);
+    sum += w*w;
+  }
+  for (const [t,w] of v) v.set(t,w/Math.sqrt(sum));
+  return v;
+}
+const vectors = corpus.map(vector);
+function rank(query) {
+  const q = vector(counts(query));
+  return vectors.map((v,i)=>{
+    let score = 0;
+    for (const [t,w] of q) score += w*(v.get(t)||0);
+    return {doc:docs[i],score};
+  }).sort((a,b)=>b.score-a.score);
+}
+function show(query) {
+  const hits = rank(query);
+  const {doc,score} = hits[0];
+  const ok = score>=0.30;
+  $('#status').textContent = ok?'Ответ из справки':'Нужно уточнение';
+  $('#status').classList.toggle('miss',!ok);
+  $('h2').textContent = query;
+  $('#answer').textContent = ok?doc.answer:'Подходящей статьи нет. Уточните, что хотите сделать с заказом, или выберите пример выше.';
+  $('#source').hidden = !ok;
+  $('#source').href = ok && doc.url.startsWith('https://guide.kaspi.kz/')?doc.url:'#';
+  $('#results').replaceChildren();
+  for (const hit of hits.slice(0,3)) {
+    const row = document.createElement('div');
+    row.className = 'rank';
+    const bar = document.createElement('meter');
+    bar.value = hit.score;
+    bar.setAttribute('aria-label','Сходство');
+    row.append(hit.doc.question,bar,hit.score.toFixed(3).replace('.',','));
+    $('#results').append(row);
+  }
+}
+$('#size').textContent = docs.length;
+$('form').onsubmit = e=>{
+  e.preventDefault();
+  show($('input').value.trim() || 'Введите вопрос');
+};
+for (const [label,query] of [
+  ['Возврат','Как вернуть товар?'],['Смена адреса','Как изменить адрес доставки?'],
+  ['Отмена','Как отменить заказ?'],['Статус','Как проверить статус заказа?'],
+  ['Хранение','Сколько дней хранится заказ в постомате?'],['Постомат','Как выбрать постомат на карте?']
+]) {
+  const button = document.createElement('button');
+  button.textContent = label;
+  button.onclick = ()=>{ $('input').value = query; show(query); };
+  $('nav').append(button);
+}
+show($('input').value);
+</script>
+</html>

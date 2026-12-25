@@ -15,7 +15,7 @@ def cell(text, markdown=False):
 
 
 code = (root / "rag.py").read_text(encoding="utf-8")
-cell("""# Task 2 · FAQ-помощник с источниками
+cell("""# Kaspi FAQ Assistant · Поиск с источниками
 Учебный проект, без связи с официальной поддержкой. Запусти все ячейки сверху вниз.
 По умолчанию работает локальный поиск. В конце можно отдельно включить FAISS и Gemini.
 Для базового режима нужны NumPy и scikit-learn. В Colab они обычно установлены.""", True)
@@ -52,4 +52,4 @@ cell('''# %pip install -q google-genai
 # print(ask_user(engine, question, generate=gemini))''')
 notebook = dict(cells=cells, metadata={"kernelspec": {"display_name": "Python 3",
                 "language": "python", "name": "python3"}}, nbformat=4, nbformat_minor=4)
-(root / "task_2.ipynb").write_text(json.dumps(notebook, ensure_ascii=False, indent=1), encoding="utf-8")
+(root / "kaspi_faq_rag.ipynb").write_text(json.dumps(notebook, ensure_ascii=False, indent=1), encoding="utf-8")
